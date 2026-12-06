@@ -18,21 +18,20 @@
 
   virtualisation.oci-containers = {
     backend = "podman";
-    containers = {
-      # Example: Navidrome (lightweight music server)
-      navidrome = {
-        image = "deluan/navidrome:latest";
-        ports = [ "4533:4533" ];
-        user = "1000:2000"; # sphere UID : media GID
-        volumes = [
-          "/srv/containers/navidrome:/data"
-          "/srv/media/music:/music:ro"
-        ];
-        environment = {
-          ND_SCANSCHEDULE = "1h";
-          ND_LOGLEVEL = "info";
-        };
+    containers.navidrome = {
+      image = "docker.io/deluan/navidrome:latest";
+      autoStart = true;
+      ports = [ "4533:4533" ];
+      environment = {
+        ND_DATAFOLDER = "/data";
+        ND_MUSICFOLDER = "/music";
+        ND_SCANSCHEDULE = "1h";
+        ND_LOGLEVEL = "info";
       };
+      volumes = [
+        "/srv/containers/navidrome:/data"
+        "/srv/media/music:/music:ro"
+      ];
     };
   };
 
