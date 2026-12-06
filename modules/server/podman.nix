@@ -11,6 +11,11 @@
     };
   };
 
+  systemd.tmpfiles.rules = [
+    "d /srv/containers/navidrome 0755 root root -"
+    "d /srv/media/music 0775 sphere users -"
+  ];
+
   virtualisation.oci-containers = {
     backend = "podman";
     containers = {

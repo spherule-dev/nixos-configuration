@@ -1,7 +1,1 @@
-{ ... }:
-
-{
-  imports = [
-    ./hosts/masamune/default.nix
-  ];
-}
+hosts/kagehana/default.nix
