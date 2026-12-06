@@ -4,7 +4,7 @@
   imports = [
     ./hardware-configuration.nix
     ../../modules/base.nix
-    ../../modules/desktop-x11.nix
+    ../../modules/desktop-niri.nix
     ../../modules/virt.nix
     ../../modules/pkgs-cli.nix
     ../../modules/pkgs-desktop.nix
