@@ -12,5 +12,6 @@
     hyfetch
     distrobox
     libgcc
+    btop
   ];
 }
