@@ -19,6 +19,10 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.systemd-boot.configurationLimit = 5;
   boot.kernelPackages = pkgs.linuxPackages_latest;
+  
+  programs.thunar.enable = true;
+  programs.xfconf.enable = true; # Saves Thunar preferences and network bookmarks outside Xfce
+  services.gvfs.enable = true;   # Provides smb://, sftp://, trash, and removable drive mounting
 
   users.users.sphere.extraGroups = [ "video" "render" "libvirtd" ];
 

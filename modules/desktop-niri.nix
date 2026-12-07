@@ -40,12 +40,17 @@
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   security.pam.services.gtklock = {};
-
-environment.systemPackages = with pkgs; [
+  programs.thunar.enable = true;
+  programs.xfconf.enable = true;
+  services.gvfs.enable = true;
+  
+  environment.systemPackages = with pkgs; [
+    glib
     xwayland-satellite
     tuigreet
     waybar
     fuzzel
+    wayvnc
     mako
     swaybg
     wl-clipboard
@@ -67,6 +72,7 @@ environment.systemPackages = with pkgs; [
     poppler
     ripgrep
     wbg
+    brave-origin
     ((emacsPackagesFor emacs-pgtk).emacsWithPackages (epkgs: with epkgs; [
       magit
       nix-mode
@@ -78,4 +84,19 @@ environment.systemPackages = with pkgs; [
     ]))
   ];
 
+  programs.chromium = {
+    enable = true;
+    extraOpts = {
+    BraveRewardsDisabled = true;
+    BraveWalletDisabled = true;
+    BraveVPNDisabled = 1;
+    BraveAIChatEnabled = false;
+    BraveNewsDisabled = true;
+    BraveTalkDisabled = true;
+    TorDisabled = true;
+    IPFSEnabled = false;
+    MetricsReportingEnabled = false;
+    AutofillCreditCardEnabled = false;
+  };
+};
 }
